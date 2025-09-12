@@ -1,0 +1,1 @@
+SELECT * FROM public.book_library_view

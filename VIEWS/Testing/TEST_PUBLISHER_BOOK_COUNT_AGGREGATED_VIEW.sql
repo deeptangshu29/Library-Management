@@ -1,0 +1,1 @@
+SELECT * FROM public.publisher_book_count_view

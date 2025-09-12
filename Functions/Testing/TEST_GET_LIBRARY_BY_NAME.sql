@@ -1,0 +1,1 @@
+SELECT public.getlibrarybyname('East End Library')

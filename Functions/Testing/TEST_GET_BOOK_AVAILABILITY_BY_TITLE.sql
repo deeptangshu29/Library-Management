@@ -1,0 +1,1 @@
+SELECT * FROM getBookAvailabilityByTitle('Pride and Prejudice')

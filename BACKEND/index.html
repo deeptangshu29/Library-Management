@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Library Management System</title>
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css">
+	<style>
+		@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+
+		.custom-body {
+            margin: 0;
+        }
+		
+		body {
+			background-color: #f4f4f4;
+			font-family: "Poppins", sans-serif;
+			font-style: normal;
+		}
+
+		.container {
+			max-width: 800px;
+			margin: 20px auto;
+			padding: 20px;
+			background-color: #fff;
+			border-radius: 8px;
+			box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+		}
+
+
+		.btn-container {
+			display: flex;
+			justify-content: center;
+			gap: 10px;
+			margin-bottom: 20px;
+		}
+
+		.btn-container button {
+			padding: 10px 20px;
+			background-color: #007bff;
+			color: #fff;
+			border: none;
+			border-radius: 4px;
+			cursor: pointer;
+		}
+
+		.btn-container button:hover {
+			background-color: #0056b3;
+		}
+
+		.form-container {
+			margin-bottom: 20px;
+		}
+
+		h1,
+		h2 {
+			margin-bottom: 10px;
+			color: #333;
+		}
+
+		h2{
+			font-size: 20px;
+			font-weight: bolder;
+		}
+
+		form {
+			margin-bottom: 20px;
+		}
+
+		label {
+			display: block;
+			margin-bottom: 5px;
+			color: #555;
+		}
+
+		input[type="number"],
+		input[type="text"],
+		input[type="email"] {
+			width: 100%;
+			padding: 10px;
+			margin-bottom: 10px;
+			border: 1px solid #ccc;
+			border-radius: 4px;
+		}
+
+		select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+		button {
+			padding: 10px 20px;
+			background-color: #007bff;
+			color: #fff;
+			border: none;
+			border-radius: 4px;
+			cursor: pointer;
+			align-items: center;
+		}
+
+		button:hover {
+			background-color: #0056b3;
+		}
+
+		.result-container {
+			display: none;
+			margin-top: 20px;
+		}
+
+		.result-container h2 {
+			margin-bottom: 10px;
+		}
+	</style>
+</head>
+
+<body class="custom-body bg-gray-100">
+		<h1 class="text-3xl font-semibold text-center mb-8 sticky top-0 bg-white z-10 py-4 px-0 w-screen" style="background-color: #0052aa; color:#ffffff;">Library Management System</h1>
+</body>
+<body class="bg-gray-100">
+	<div id="app" class="max-w-5xl mx-auto p-4">
+		<!-- <h1 class="text-3xl font-semibold text-center mb-8">Library Management System</h1> -->
+
+
+
+
+		<h2>Get Employee Info</h2>
+		<form action="/getEmployeeInfo" method="GET">
+			<label for="adminId">Admin ID:</label>
+			<input type="number" id="adminId" name="adminId" required>
+			<div class="btn-container">
+				<button type="submit">Get Employee Info</button>
+			</div>
+		</form>
+		<hr>
+		<h2>Get Book Availability</h2>
+		<form action="/getBookAvailability" method="GET">
+			<label for="bookTitle">Book Title:</label>
+			<input type="text" id="bookTitle" name="bookTitle" required>
+			<div class="btn-container">
+				<button type="submit">Get Book Availability</button>
+			</div>
+		</form>
+		<hr>
+		
+		<!-- Form for Employee by Name -->
+		<h2>Get Employee Info by Name</h2>
+		<form action="/getEmployeeByName" method="GET">
+			<label for="employeeName">Employee Name:</label>
+			<input type="text" id="employeeName" name="employeeName" required>
+			<div class="btn-container">
+				<button type="submit">Get Employee by Name</button>
+			</div>
+		</form>
+		<hr>
+
+		<!-- Form for Library by Admin -->
+		<h2>Get Library Info by Admin ID</h2>
+		<form action="/getLibraryByAdmin" method="GET">
+			<label for="adminIdForLibrary">Admin ID:</label>
+			<input type="number" id="adminIdForLibrary" name="adminIdForLibrary" required>
+			<div class="btn-container">
+				<button type="submit">Get Library by Admin</button>
+			</div>
+		</form>
+		<br />
+		<hr />
+
+
+
+		<!-- Form for Library by Name -->
+		<h2>Get Library Info by Name</h2>
+		<form action="/getLibraryByName" method="GET">
+			<label for="libraryName">Library Name:</label>
+			<input type="text" id="libraryName" name="libraryName" required>
+			<div class="btn-container">
+				<button type="submit">Get Library by Name</button>
+			</div>
+		</form>
+		<br />
+		<hr />
+
+
+
+		<!-- Form for Member by Name -->
+		<h2>Get Member Info by Name</h2>
+		<form action="/getMemberByName" method="GET">
+			<label for="memberName">Member Name:</label>
+			<input type="text" id="memberName" name="memberName" required>
+			<div class="btn-container">
+				<button type="submit">Get Member by Name</button>
+			</div>
+		</form>
+		<br />
+		<hr />
+
+
+
+		<!-- PROCEDURES -->
+		<!-- Form for Add New Admin -->
+		<h2>Add New Admin</h2>
+		<form action="/addNewAdmin" method="POST">
+			<label for="adminId">Admin ID:</label>
+			<input type="number" id="adminId" name="adminId" required><br>
+
+			<label for="libraryId">Library ID:</label>
+			<input type="number" id="libraryId" name="libraryId" required><br>
+
+			<label for="adminName">Admin Name:</label>
+			<input type="text" id="adminName" name="adminName" required><br>
+
+			<label for="adminEmail">Admin Email:</label>
+			<input type="email" id="adminEmail" name="adminEmail" required><br>
+
+			<label for="adminPhone">Admin Phone:</label>
+			<input type="text" id="adminPhone" name="adminPhone" required><br>
+			<div class="btn-container">
+				<button type="submit">Add New Admin</button>
+			</div>
+		</form>
+		<br />
+		<hr />
+
+
+		<!-- Form for Add New Book -->
+		<h2>Add New Book</h2>
+		<form action="/addNewBook" method="POST">
+			<label for="bookId">Book ID:</label>
+			<input type="number" id="bookId" name="bookId" required><br>
+
+			<label for="bookTitle">Book Title:</label>
+			<input type="text" id="bookTitle" name="bookTitle" required><br>
+
+			<label for="bookCategory">Book Category:</label>
+			<input type="text" id="bookCategory" name="bookCategory" required><br>
+
+			<label for="bookAuthor">Book Author:</label>
+			<input type="text" id="bookAuthor" name="bookAuthor" required><br>
+
+			<label for="bookAvailability">Book Availability (True/False):</label>
+			<input type="text" id="bookAvailability" name="bookAvailability" required><br>
+
+			<label for="libraryId">Library ID:</label>
+			<input type="number" id="libraryId" name="libraryId" required><br>
+
+			<label for="publisherId">Publisher ID:</label>
+			<input type="number" id="publisherId" name="publisherId" required><br>
+
+			<label for="employeeId">Employee ID:</label>
+			<input type="number" id="employeeId" name="employeeId" required><br>
+			<div class="btn-container">
+				<button type="submit">Add New Book</button>
+			</div>
+		</form>
+		<br />
+		<hr />
+
+
+		<!-- Form for Add New Employee -->
+		<h2>Add New Employee</h2>
+		<form action="/addNewEmployee" method="POST">
+			<label for="employeeId">Employee ID:</label>
+			<input type="number" id="employeeId" name="employeeId" required><br>
+
+			<label for="adminId">Admin ID:</label>
+			<input type="number" id="adminId" name="adminId" required><br>
+
+			<label for="employeeName">Employee Name:</label>
+			<input type="text" id="employeeName" name="employeeName" required><br>
+
+			<label for="employeePhone">Employee Phone:</label>
+			<input type="text" id="employeePhone" name="employeePhone" required><br>
+
+			<label for="employeeEmail">Employee Email:</label>
+			<input type="email" id="employeeEmail" name="employeeEmail" required><br>
+			<div class="btn-container">
+				<button type="submit">Add New Employee</button>
+			</div>
+		</form>
+		<br />
+		<hr />
+
+
+		<!-- Form for Add New Member -->
+		<h2>Add New Member</h2>
+		<form action="/addNewMember" method="POST">
+			<label for="memberId">Member ID:</label>
+			<input type="number" id="memberId" name="memberId" required><br>
+
+			<label for="memberName">Member Name:</label>
+			<input type="text" id="memberName" name="memberName" required><br>
+
+			<label for="memberPhone">Member Phone:</label>
+			<input type="text" id="memberPhone" name="memberPhone" required><br>
+
+			<label for="memberEmail">Member Email:</label>
+			<input type="email" id="memberEmail" name="memberEmail" required><br>
+
+			<label for="memberAddress">Member Address:</label>
+			<input type="text" id="memberAddress" name="memberAddress" required><br>
+			<div class="btn-container">
+				<button type="submit">Add New Member</button>
+			</div>
+		</form>
+		<br />
+		<hr />
+
+
+		<!-- Form for Update Book Availability -->
+		<h2>Update Book Availability</h2>
+		<form action="/updateBookAvailability" method="POST">
+			<label for="bookId">Book ID:</label>
+			<input type="number" id="bookId" name="bookId" required><br>
+
+			<label for="bookAvailability">Book Availability:</label>
+			<select id="bookAvailability" name="bookAvailability" required>
+				<option value="true">Available</option>
+				<option value="false">Not Available</option>
+			</select><br>
+			<div class="btn-container">
+				<button type="submit">Update Book Availability</button>
+			</div>
+		</form>
+		<br />
+		<hr />
+
+
+		<!-- Form for Toggling Book Availability -->
+		<h2>Toggle Book Availability</h2>
+		<form action="/toggleBookAvailability" method="POST">
+			<label for="bookId">Book ID:</label>
+			<input type="number" id="bookId" name="bookId" required><br>
+			<div class="btn-container">
+				<button type="submit">Toggle Book Availability</button>
+			</div>
+		</form>
+		<br />
+		<hr />
+
+		<!-- Linear array of buttons -->
+		<h2>View Tables</h2>
+		<div>
+			<form action="/viewTable" method="POST">
+				<div class="btn-container">
+					<button type="submit" name="tableName" value="book_library_view">View Book Library View</button>
+					<button type="submit" name="tableName" value="employee_admin_view">View Employee Admin View</button>
+					<button type="submit" name="tableName" value="library_admin_view">View Library Admin View</button>
+					<button type="submit" name="tableName" value="publisher_book_count_View">View Publisher Book Count
+						View</button>
+				</div>
+			</form>
+		</div>
+		<br />
+		<hr />
+	</div>
+
+</body>
+
+</html>
