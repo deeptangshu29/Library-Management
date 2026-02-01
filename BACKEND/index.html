@@ -6,8 +6,44 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Library Management System</title>
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css">
+	<!-- Font Awesome Icons -->
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 	<style>
-		@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+		@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+		:root {
+			--bg-primary: #ffffff;
+			--bg-secondary: #f8fafc;
+			--bg-tertiary: #f1f5f9;
+			--text-primary: #0f172a;
+			--text-secondary: #475569;
+			--text-tertiary: #94a3b8;
+			--border-color: #e2e8f0;
+			--sidebar-bg: #0f172a;
+			--sidebar-hover: #1e293b;
+			--accent-primary: #3b82f6;
+			--accent-hover: #2563eb;
+			--shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+			--shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+			--shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+		}
+
+		[data-theme="dark"] {
+			--bg-primary: #0f172a;
+			--bg-secondary: #1e293b;
+			--bg-tertiary: #334155;
+			--text-primary: #f1f5f9;
+			--text-secondary: #cbd5e1;
+			--text-tertiary: #64748b;
+			--border-color: #334155;
+			--sidebar-bg: #020617;
+			--sidebar-hover: #1e293b;
+			--accent-primary: #3b82f6;
+			--accent-hover: #2563eb;
+			--shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+			--shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+			--shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+		}
 
 		* {
 			margin: 0;
@@ -15,354 +51,1447 @@
 			box-sizing: border-box;
 		}
 
-		.custom-body {
-            margin: 0;
-        }
-		
 		body {
-			background-color: #f4f4f4;
-			font-family: "Poppins", sans-serif;
-			font-style: normal;
+			font-family: 'Inter', sans-serif;
+			background-color: var(--bg-secondary);
+			color: var(--text-primary);
+			transition: background-color 0.3s ease, color 0.3s ease;
 		}
 
-		.container {
-			max-width: 800px;
-			margin: 20px auto;
-			padding: 20px;
-			background-color: #fff;
+		/* Sidebar Styles */
+		.sidebar {
+			position: fixed;
+			left: 0;
+			top: 0;
+			width: 280px;
+			height: 100vh;
+			background-color: var(--sidebar-bg);
+			color: white;
+			transition: transform 0.3s ease;
+			z-index: 1000;
+			overflow-y: auto;
+			border-right: 1px solid rgba(255, 255, 255, 0.1);
+		}
+
+		.sidebar::-webkit-scrollbar {
+			width: 6px;
+		}
+
+		.sidebar::-webkit-scrollbar-track {
+			background: transparent;
+		}
+
+		.sidebar::-webkit-scrollbar-thumb {
+			background: rgba(255, 255, 255, 0.2);
+			border-radius: 3px;
+		}
+
+		.sidebar.hidden {
+			transform: translateX(-100%);
+		}
+
+		.sidebar-header {
+			padding: 24px 20px;
+			border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+		}
+
+		.logo {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			font-size: 1.25rem;
+			font-weight: 700;
+			letter-spacing: -0.025em;
+		}
+
+		.logo-icon {
+			width: 40px;
+			height: 40px;
+			background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
 			border-radius: 8px;
-			box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 1.25rem;
 		}
 
+		.nav-menu {
+			padding: 20px 0;
+		}
+
+		.nav-section-title {
+			padding: 8px 20px;
+			font-size: 0.75rem;
+			font-weight: 600;
+			text-transform: uppercase;
+			letter-spacing: 0.05em;
+			color: rgba(255, 255, 255, 0.5);
+			margin-top: 16px;
+		}
+
+		.nav-item {
+			padding: 12px 20px;
+			cursor: pointer;
+			transition: all 0.2s ease;
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			color: rgba(255, 255, 255, 0.7);
+			border-left: 3px solid transparent;
+			font-weight: 500;
+			font-size: 0.9375rem;
+		}
+
+		.nav-item:hover {
+			background-color: var(--sidebar-hover);
+			color: white;
+			border-left-color: var(--accent-primary);
+		}
+
+		.nav-item.active {
+			background-color: rgba(59, 130, 246, 0.1);
+			color: white;
+			border-left-color: var(--accent-primary);
+		}
+
+		.nav-icon {
+			width: 20px;
+			text-align: center;
+			font-size: 1.125rem;
+		}
+
+		/* Main Content Area */
+		.main-content {
+			margin-left: 280px;
+			min-height: 100vh;
+			transition: margin-left 0.3s ease;
+		}
+
+		.main-content.expanded {
+			margin-left: 0;
+		}
+
+		/* Top Header */
+		.top-header {
+			background-color: var(--bg-primary);
+			padding: 16px 32px;
+			box-shadow: var(--shadow-sm);
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			position: sticky;
+			top: 0;
+			z-index: 100;
+			border-bottom: 1px solid var(--border-color);
+		}
+
+		.menu-toggle {
+			display: none;
+			background: none;
+			border: none;
+			font-size: 1.5rem;
+			cursor: pointer;
+			color: var(--text-primary);
+			padding: 8px;
+		}
+
+		.menu-toggle:hover {
+			background-color: var(--bg-tertiary);
+			border-radius: 8px;
+		}
+
+		.header-left {
+			display: flex;
+			align-items: center;
+			gap: 20px;
+		}
+
+		.search-bar {
+			position: relative;
+			width: 320px;
+		}
+
+		.search-input {
+			width: 100%;
+			padding: 10px 16px 10px 42px;
+			border: 1px solid var(--border-color);
+			border-radius: 8px;
+			font-size: 0.875rem;
+			background-color: var(--bg-secondary);
+			color: var(--text-primary);
+			transition: all 0.2s ease;
+		}
+
+		.search-input:focus {
+			outline: none;
+			border-color: var(--accent-primary);
+			box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+		}
+
+		.search-icon {
+			position: absolute;
+			left: 14px;
+			top: 50%;
+			transform: translateY(-50%);
+			color: var(--text-tertiary);
+		}
+
+		.header-right {
+			display: flex;
+			align-items: center;
+			gap: 16px;
+		}
+
+		.theme-toggle {
+			width: 40px;
+			height: 40px;
+			border-radius: 8px;
+			border: 1px solid var(--border-color);
+			background-color: var(--bg-secondary);
+			color: var(--text-secondary);
+			cursor: pointer;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			transition: all 0.2s ease;
+		}
+
+		.theme-toggle:hover {
+			background-color: var(--bg-tertiary);
+			color: var(--text-primary);
+		}
+
+		.user-info {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			padding: 8px 12px;
+			border-radius: 8px;
+			cursor: pointer;
+			transition: background-color 0.2s ease;
+		}
+
+		.user-info:hover {
+			background-color: var(--bg-secondary);
+		}
+
+		.user-avatar {
+			width: 36px;
+			height: 36px;
+			border-radius: 8px;
+			background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			color: white;
+			font-weight: 600;
+			font-size: 0.875rem;
+		}
+
+		.user-details {
+			display: flex;
+			flex-direction: column;
+		}
+
+		.user-name {
+			font-weight: 600;
+			font-size: 0.875rem;
+			color: var(--text-primary);
+		}
+
+		.user-role {
+			font-size: 0.75rem;
+			color: var(--text-tertiary);
+		}
+
+		/* Page Content */
+		.page {
+			display: none;
+			padding: 32px;
+			animation: fadeIn 0.3s ease;
+		}
+
+		.page.active {
+			display: block;
+		}
+
+		@keyframes fadeIn {
+			from {
+				opacity: 0;
+				transform: translateY(8px);
+			}
+
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+
+		.page-header {
+			margin-bottom: 32px;
+		}
+
+		.page-title {
+			font-size: 1.875rem;
+			font-weight: 700;
+			color: var(--text-primary);
+			margin-bottom: 8px;
+			letter-spacing: -0.025em;
+		}
+
+		.page-subtitle {
+			font-size: 0.9375rem;
+			color: var(--text-secondary);
+		}
+
+		/* Cards */
+		.stat-card {
+			background-color: var(--bg-primary);
+			border-radius: 12px;
+			padding: 24px;
+			box-shadow: var(--shadow-sm);
+			transition: all 0.3s ease;
+			border: 1px solid var(--border-color);
+		}
+
+		.stat-card:hover {
+			box-shadow: var(--shadow-md);
+			transform: translateY(-2px);
+		}
+
+		.stat-header {
+			display: flex;
+			justify-content: space-between;
+			align-items: flex-start;
+			margin-bottom: 16px;
+		}
+
+		.stat-icon {
+			width: 48px;
+			height: 48px;
+			border-radius: 10px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 1.25rem;
+		}
+
+		.stat-content {
+			flex: 1;
+		}
+
+		.stat-value {
+			font-size: 2rem;
+			font-weight: 700;
+			color: var(--text-primary);
+			margin-bottom: 4px;
+			letter-spacing: -0.025em;
+		}
+
+		.stat-label {
+			color: var(--text-secondary);
+			font-size: 0.875rem;
+			font-weight: 500;
+		}
+
+		.stat-trend {
+			display: flex;
+			align-items: center;
+			gap: 4px;
+			font-size: 0.8125rem;
+			margin-top: 8px;
+		}
+
+		.trend-up {
+			color: #10b981;
+		}
+
+		.trend-down {
+			color: #ef4444;
+		}
+
+		/* Forms */
+		.form-card {
+			background-color: var(--bg-primary);
+			border-radius: 12px;
+			padding: 32px;
+			box-shadow: var(--shadow-sm);
+			margin-bottom: 24px;
+			border: 1px solid var(--border-color);
+		}
+
+		.form-section-title {
+			font-size: 1.125rem;
+			font-weight: 600;
+			color: var(--text-primary);
+			margin-bottom: 24px;
+			display: flex;
+			align-items: center;
+			gap: 10px;
+		}
+
+		.form-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+			gap: 24px;
+		}
+
+		.form-group {
+			margin-bottom: 20px;
+		}
+
+		.form-label {
+			display: block;
+			margin-bottom: 8px;
+			color: var(--text-secondary);
+			font-weight: 500;
+			font-size: 0.875rem;
+		}
+
+		.form-input,
+		.form-select {
+			width: 100%;
+			padding: 11px 16px;
+			border: 1px solid var(--border-color);
+			border-radius: 8px;
+			font-size: 0.9375rem;
+			transition: all 0.2s ease;
+			background-color: var(--bg-primary);
+			color: var(--text-primary);
+			font-family: 'Inter', sans-serif;
+		}
+
+		.form-input:focus,
+		.form-select:focus {
+			outline: none;
+			border-color: var(--accent-primary);
+			box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+		}
+
+		.form-input::placeholder {
+			color: var(--text-tertiary);
+		}
+
+		/* Buttons */
+		.btn {
+			padding: 11px 20px;
+			border-radius: 8px;
+			font-weight: 600;
+			font-size: 0.875rem;
+			cursor: pointer;
+			transition: all 0.2s ease;
+			border: none;
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			font-family: 'Inter', sans-serif;
+		}
+
+		.btn-primary {
+			background-color: var(--accent-primary);
+			color: white;
+			box-shadow: var(--shadow-sm);
+		}
+
+		.btn-primary:hover {
+			background-color: var(--accent-hover);
+			box-shadow: var(--shadow-md);
+		}
+
+		.btn-secondary {
+			background-color: var(--bg-tertiary);
+			color: var(--text-primary);
+			border: 1px solid var(--border-color);
+		}
+
+		.btn-secondary:hover {
+			background-color: var(--bg-secondary);
+		}
+
+		.btn-success {
+			background-color: #10b981;
+			color: white;
+		}
+
+		.btn-success:hover {
+			background-color: #059669;
+		}
 
 		.btn-container {
 			display: flex;
-			justify-content: center;
-			gap: 10px;
-			margin-bottom: 20px;
+			gap: 12px;
+			margin-top: 24px;
+			flex-wrap: wrap;
 		}
 
-		.btn-container button {
-			padding: 10px 20px;
-			background-color: #007bff;
-			color: #fff;
+		/* Tabs */
+		.tabs {
+			display: flex;
+			gap: 4px;
+			margin-bottom: 24px;
+			border-bottom: 1px solid var(--border-color);
+		}
+
+		.tab {
+			padding: 12px 20px;
+			background: none;
 			border: none;
-			border-radius: 4px;
+			color: var(--text-secondary);
+			font-weight: 500;
 			cursor: pointer;
+			border-bottom: 2px solid transparent;
+			margin-bottom: -1px;
+			transition: all 0.2s ease;
+			font-size: 0.9375rem;
+			font-family: 'Inter', sans-serif;
 		}
 
-		.btn-container button:hover {
-			background-color: #0056b3;
+		.tab:hover {
+			color: var(--text-primary);
+			background-color: var(--bg-secondary);
 		}
 
-		.form-container {
-			margin-bottom: 20px;
+		.tab.active {
+			color: var(--accent-primary);
+			border-bottom-color: var(--accent-primary);
 		}
 
-		h1,
-		h2 {
-			margin-bottom: 10px;
-			color: #333;
-		}
-
-		h2{
-			font-size: 20px;
-			font-weight: bolder;
-		}
-
-		form {
-			margin-bottom: 20px;
-		}
-
-		label {
-			display: block;
-			margin-bottom: 5px;
-			color: #555;
-		}
-
-		input[type="number"],
-		input[type="text"],
-		input[type="email"] {
-			width: 100%;
-			padding: 10px;
-			margin-bottom: 10px;
-			border: 1px solid #ccc;
-			border-radius: 4px;
-		}
-
-		select {
-            width: 100%;
-            padding: 10px;
-            margin-bottom: 10px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-        }
-
-		button {
-			padding: 10px 20px;
-			background-color: #007bff;
-			color: #fff;
-			border: none;
-			border-radius: 4px;
-			cursor: pointer;
-			align-items: center;
-		}
-
-		button:hover {
-			background-color: #0056b3;
-		}
-
-		.result-container {
+		.tab-content {
 			display: none;
-			margin-top: 20px;
 		}
 
-		.result-container h2 {
-			margin-bottom: 10px;
+		.tab-content.active {
+			display: block;
+		}
+
+		/* Grid Layouts */
+		.grid-2 {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+			gap: 24px;
+		}
+
+		.grid-4 {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+			gap: 24px;
+			margin-bottom: 32px;
+		}
+
+		/* Mobile Responsive */
+		@media (max-width: 1024px) {
+			.search-bar {
+				width: 240px;
+			}
+		}
+
+		@media (max-width: 768px) {
+			.sidebar {
+				transform: translateX(-100%);
+			}
+
+			.sidebar.active {
+				transform: translateX(0);
+			}
+
+			.main-content {
+				margin-left: 0;
+			}
+
+			.menu-toggle {
+				display: flex;
+			}
+
+			.page {
+				padding: 20px 16px;
+			}
+
+			.top-header {
+				padding: 16px;
+			}
+
+			.grid-4,
+			.grid-2 {
+				grid-template-columns: 1fr;
+			}
+
+			.search-bar {
+				display: none;
+			}
+
+			.user-details {
+				display: none;
+			}
+
+			.page-title {
+				font-size: 1.5rem;
+			}
+		}
+
+		/* Overlay for mobile */
+		.overlay {
+			display: none;
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background: rgba(0, 0, 0, 0.5);
+			z-index: 999;
+			backdrop-filter: blur(2px);
+		}
+
+		.overlay.active {
+			display: block;
+		}
+
+		/* Empty State */
+		.empty-state {
+			text-align: center;
+			padding: 64px 24px;
+			color: var(--text-tertiary);
+		}
+
+		.empty-state-icon {
+			font-size: 3rem;
+			margin-bottom: 16px;
+			opacity: 0.5;
+		}
+
+		.empty-state-text {
+			font-size: 0.9375rem;
+		}
+
+		/* Quick Action Cards */
+		.quick-action-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+			gap: 16px;
+		}
+
+		.quick-action-card {
+			background-color: var(--bg-primary);
+			border: 1px solid var(--border-color);
+			border-radius: 12px;
+			padding: 20px;
+			cursor: pointer;
+			transition: all 0.2s ease;
+			text-align: center;
+		}
+
+		.quick-action-card:hover {
+			border-color: var(--accent-primary);
+			box-shadow: var(--shadow-md);
+			transform: translateY(-2px);
+		}
+
+		.quick-action-icon {
+			font-size: 2rem;
+			margin-bottom: 12px;
+			color: var(--accent-primary);
+		}
+
+		.quick-action-title {
+			font-weight: 600;
+			color: var(--text-primary);
+			font-size: 0.9375rem;
 		}
 	</style>
 </head>
 
-<body class="custom-body bg-gray-100">
-		<h1 class="text-3xl font-semibold text-center mb-8 sticky top-0 bg-white z-10 py-4 px-0 w-screen" style="background-color: #0052aa; color:#ffffff;">Library Management System</h1>
-</body>
-<body class="bg-gray-100">
-	<div id="app" class="max-w-5xl mx-auto p-4">
-		<!-- <h1 class="text-3xl font-semibold text-center mb-8">Library Management System</h1> -->
+<body>
+	<!-- Overlay for mobile -->
+	<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
 
-
-
-
-		<h2>Get Employee Info</h2>
-		<form action="/getEmployeeInfo" method="GET">
-			<label for="adminId">Admin ID:</label>
-			<input type="number" id="adminId" name="adminId" required>
-			<div class="btn-container">
-				<button type="submit">Get Employee Info</button>
-			</div>
-		</form>
-		<hr>
-		<h2>Get Book Availability</h2>
-		<form action="/getBookAvailability" method="GET">
-			<label for="bookTitle">Book Title:</label>
-			<input type="text" id="bookTitle" name="bookTitle" required>
-			<div class="btn-container">
-				<button type="submit">Get Book Availability</button>
-			</div>
-		</form>
-		<hr>
-		
-		<!-- Form for Employee by Name -->
-		<h2>Get Employee Info by Name</h2>
-		<form action="/getEmployeeByName" method="GET">
-			<label for="employeeName">Employee Name:</label>
-			<input type="text" id="employeeName" name="employeeName" required>
-			<div class="btn-container">
-				<button type="submit">Get Employee by Name</button>
-			</div>
-		</form>
-		<hr>
-
-		<!-- Form for Library by Admin -->
-		<h2>Get Library Info by Admin ID</h2>
-		<form action="/getLibraryByAdmin" method="GET">
-			<label for="adminIdForLibrary">Admin ID:</label>
-			<input type="number" id="adminIdForLibrary" name="adminIdForLibrary" required>
-			<div class="btn-container">
-				<button type="submit">Get Library by Admin</button>
-			</div>
-		</form>
-		<br />
-		<hr />
-
-
-
-		<!-- Form for Library by Name -->
-		<h2>Get Library Info by Name</h2>
-		<form action="/getLibraryByName" method="GET">
-			<label for="libraryName">Library Name:</label>
-			<input type="text" id="libraryName" name="libraryName" required>
-			<div class="btn-container">
-				<button type="submit">Get Library by Name</button>
-			</div>
-		</form>
-		<br />
-		<hr />
-
-
-
-		<!-- Form for Member by Name -->
-		<h2>Get Member Info by Name</h2>
-		<form action="/getMemberByName" method="GET">
-			<label for="memberName">Member Name:</label>
-			<input type="text" id="memberName" name="memberName" required>
-			<div class="btn-container">
-				<button type="submit">Get Member by Name</button>
-			</div>
-		</form>
-		<br />
-		<hr />
-
-
-
-		<!-- PROCEDURES -->
-		<!-- Form for Add New Admin -->
-		<h2>Add New Admin</h2>
-		<form action="/addNewAdmin" method="POST">
-			<label for="adminId">Admin ID:</label>
-			<input type="number" id="adminId" name="adminId" required><br>
-
-			<label for="libraryId">Library ID:</label>
-			<input type="number" id="libraryId" name="libraryId" required><br>
-
-			<label for="adminName">Admin Name:</label>
-			<input type="text" id="adminName" name="adminName" required><br>
-
-			<label for="adminEmail">Admin Email:</label>
-			<input type="email" id="adminEmail" name="adminEmail" required><br>
-
-			<label for="adminPhone">Admin Phone:</label>
-			<input type="text" id="adminPhone" name="adminPhone" required><br>
-			<div class="btn-container">
-				<button type="submit">Add New Admin</button>
-			</div>
-		</form>
-		<br />
-		<hr />
-
-
-		<!-- Form for Add New Book -->
-		<h2>Add New Book</h2>
-		<form action="/addNewBook" method="POST">
-			<label for="bookId">Book ID:</label>
-			<input type="number" id="bookId" name="bookId" required><br>
-
-			<label for="bookTitle">Book Title:</label>
-			<input type="text" id="bookTitle" name="bookTitle" required><br>
-
-			<label for="bookCategory">Book Category:</label>
-			<input type="text" id="bookCategory" name="bookCategory" required><br>
-
-			<label for="bookAuthor">Book Author:</label>
-			<input type="text" id="bookAuthor" name="bookAuthor" required><br>
-
-			<label for="bookAvailability">Book Availability (True/False):</label>
-			<input type="text" id="bookAvailability" name="bookAvailability" required><br>
-
-			<label for="libraryId">Library ID:</label>
-			<input type="number" id="libraryId" name="libraryId" required><br>
-
-			<label for="publisherId">Publisher ID:</label>
-			<input type="number" id="publisherId" name="publisherId" required><br>
-
-			<label for="employeeId">Employee ID:</label>
-			<input type="number" id="employeeId" name="employeeId" required><br>
-			<div class="btn-container">
-				<button type="submit">Add New Book</button>
-			</div>
-		</form>
-		<br />
-		<hr />
-
-
-		<!-- Form for Add New Employee -->
-		<h2>Add New Employee</h2>
-		<form action="/addNewEmployee" method="POST">
-			<label for="employeeId">Employee ID:</label>
-			<input type="number" id="employeeId" name="employeeId" required><br>
-
-			<label for="adminId">Admin ID:</label>
-			<input type="number" id="adminId" name="adminId" required><br>
-
-			<label for="employeeName">Employee Name:</label>
-			<input type="text" id="employeeName" name="employeeName" required><br>
-
-			<label for="employeePhone">Employee Phone:</label>
-			<input type="text" id="employeePhone" name="employeePhone" required><br>
-
-			<label for="employeeEmail">Employee Email:</label>
-			<input type="email" id="employeeEmail" name="employeeEmail" required><br>
-			<div class="btn-container">
-				<button type="submit">Add New Employee</button>
-			</div>
-		</form>
-		<br />
-		<hr />
-
-
-		<!-- Form for Add New Member -->
-		<h2>Add New Member</h2>
-		<form action="/addNewMember" method="POST">
-			<label for="memberId">Member ID:</label>
-			<input type="number" id="memberId" name="memberId" required><br>
-
-			<label for="memberName">Member Name:</label>
-			<input type="text" id="memberName" name="memberName" required><br>
-
-			<label for="memberPhone">Member Phone:</label>
-			<input type="text" id="memberPhone" name="memberPhone" required><br>
-
-			<label for="memberEmail">Member Email:</label>
-			<input type="email" id="memberEmail" name="memberEmail" required><br>
-
-			<label for="memberAddress">Member Address:</label>
-			<input type="text" id="memberAddress" name="memberAddress" required><br>
-			<div class="btn-container">
-				<button type="submit">Add New Member</button>
-			</div>
-		</form>
-		<br />
-		<hr />
-
-
-		<!-- Form for Update Book Availability -->
-		<h2>Update Book Availability</h2>
-		<form action="/updateBookAvailability" method="POST">
-			<label for="bookId">Book ID:</label>
-			<input type="number" id="bookId" name="bookId" required><br>
-
-			<label for="bookAvailability">Book Availability:</label>
-			<select id="bookAvailability" name="bookAvailability" required>
-				<option value="true">Available</option>
-				<option value="false">Not Available</option>
-			</select><br>
-			<div class="btn-container">
-				<button type="submit">Update Book Availability</button>
-			</div>
-		</form>
-		<br />
-		<hr />
-
-
-		<!-- Form for Toggling Book Availability -->
-		<h2>Toggle Book Availability</h2>
-		<form action="/toggleBookAvailability" method="POST">
-			<label for="bookId">Book ID:</label>
-			<input type="number" id="bookId" name="bookId" required><br>
-			<div class="btn-container">
-				<button type="submit">Toggle Book Availability</button>
-			</div>
-		</form>
-		<br />
-		<hr />
-
-		<!-- Linear array of buttons -->
-		<h2>View Tables</h2>
-		<div>
-			<form action="/viewTable" method="POST">
-				<div class="btn-container">
-					<button type="submit" name="tableName" value="book_library_view">View Book Library View</button>
-					<button type="submit" name="tableName" value="employee_admin_view">View Employee Admin View</button>
-					<button type="submit" name="tableName" value="library_admin_view">View Library Admin View</button>
-					<button type="submit" name="tableName" value="publisher_book_count_View">View Publisher Book Count
-						View</button>
+	<!-- Sidebar -->
+	<aside class="sidebar" id="sidebar">
+		<div class="sidebar-header">
+			<div class="logo">
+				<div class="logo-icon">
+					<i class="fas fa-book-reader"></i>
 				</div>
-			</form>
+				<span>LibraryMS</span>
+			</div>
 		</div>
-		<br />
-		<hr />
-	</div>
+		<nav class="nav-menu">
+			<div class="nav-section-title">Main</div>
+			<div class="nav-item active" onclick="showPage('dashboard')">
+				<i class="nav-icon fas fa-th-large"></i>
+				<span>Dashboard</span>
+			</div>
+			<div class="nav-item" onclick="showPage('books')">
+				<i class="nav-icon fas fa-book"></i>
+				<span>Books</span>
+			</div>
+			<div class="nav-item" onclick="showPage('members')">
+				<i class="nav-icon fas fa-users"></i>
+				<span>Members</span>
+			</div>
+			<div class="nav-item" onclick="showPage('employees')">
+				<i class="nav-icon fas fa-user-tie"></i>
+				<span>Employees</span>
+			</div>
 
+			<div class="nav-section-title">Management</div>
+			<div class="nav-item" onclick="showPage('libraries')">
+				<i class="nav-icon fas fa-building"></i>
+				<span>Libraries</span>
+			</div>
+			<div class="nav-item" onclick="showPage('admins')">
+				<i class="nav-icon fas fa-user-shield"></i>
+				<span>Admins</span>
+			</div>
+
+			<div class="nav-section-title">Analytics</div>
+			<div class="nav-item" onclick="showPage('reports')">
+				<i class="nav-icon fas fa-chart-bar"></i>
+				<span>Reports</span>
+			</div>
+		</nav>
+	</aside>
+
+	<!-- Main Content -->
+	<main class="main-content" id="mainContent">
+		<!-- Top Header -->
+		<header class="top-header">
+			<div class="header-left">
+				<button class="menu-toggle" onclick="toggleSidebar()">
+					<i class="fas fa-bars"></i>
+				</button>
+				<div class="search-bar">
+					<i class="fas fa-search search-icon"></i>
+					<input type="text" class="search-input" placeholder="Search...">
+				</div>
+			</div>
+			<div class="header-right">
+				<button class="theme-toggle" onclick="toggleTheme()">
+					<i class="fas fa-moon" id="themeIcon"></i>
+				</button>
+				<div class="user-info">
+					<div class="user-details">
+						<div class="user-name">Admin User</div>
+						<div class="user-role">Administrator</div>
+					</div>
+					<div class="user-avatar">AU</div>
+				</div>
+			</div>
+		</header>
+
+		<!-- Dashboard Page -->
+		<div id="dashboard" class="page active">
+			<div class="page-header">
+				<h1 class="page-title">Dashboard</h1>
+				<p class="page-subtitle">Overview of your library management system</p>
+			</div>
+
+			<!-- Stats Grid -->
+			<div class="grid-4">
+				<div class="stat-card">
+					<div class="stat-header">
+						<div class="stat-content">
+							<div class="stat-value" id="totalBooks">--</div>
+							<div class="stat-label">Total Books</div>
+						</div>
+						<div class="stat-icon" style="background: rgba(59, 130, 246, 0.1); color: #3b82f6;">
+							<i class="fas fa-book"></i>
+						</div>
+					</div>
+				</div>
+				<div class="stat-card">
+					<div class="stat-header">
+						<div class="stat-content">
+							<div class="stat-value" id="availableBooks">--</div>
+							<div class="stat-label">Available Books</div>
+						</div>
+						<div class="stat-icon" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">
+							<i class="fas fa-check-circle"></i>
+						</div>
+					</div>
+				</div>
+				<div class="stat-card">
+					<div class="stat-header">
+						<div class="stat-content">
+							<div class="stat-value" id="totalMembers">--</div>
+							<div class="stat-label">Total Members</div>
+						</div>
+						<div class="stat-icon" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">
+							<i class="fas fa-users"></i>
+						</div>
+					</div>
+				</div>
+				<div class="stat-card">
+					<div class="stat-header">
+						<div class="stat-content">
+							<div class="stat-value" id="totalEmployees">--</div>
+							<div class="stat-label">Total Employees</div>
+						</div>
+						<div class="stat-icon" style="background: rgba(139, 92, 246, 0.1); color: #8b5cf6;">
+							<i class="fas fa-user-tie"></i>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Quick Actions -->
+			<div class="form-card">
+				<h2 class="form-section-title">
+					<i class="fas fa-bolt"></i>
+					Quick Actions
+				</h2>
+				<div class="quick-action-grid">
+					<div class="quick-action-card" onclick="showPage('books'); showTab('books', 'add-book');">
+						<div class="quick-action-icon">
+							<i class="fas fa-plus-circle"></i>
+						</div>
+						<div class="quick-action-title">Add New Book</div>
+					</div>
+					<div class="quick-action-card" onclick="showPage('members'); showTab('members', 'add-member');">
+						<div class="quick-action-icon">
+							<i class="fas fa-user-plus"></i>
+						</div>
+						<div class="quick-action-title">Add New Member</div>
+					</div>
+					<div class="quick-action-card"
+						onclick="showPage('employees'); showTab('employees', 'add-employee');">
+						<div class="quick-action-icon">
+							<i class="fas fa-id-badge"></i>
+						</div>
+						<div class="quick-action-title">Add Employee</div>
+					</div>
+					<div class="quick-action-card" onclick="showPage('reports')">
+						<div class="quick-action-icon">
+							<i class="fas fa-chart-line"></i>
+						</div>
+						<div class="quick-action-title">View Reports</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Books Page -->
+		<div id="books" class="page">
+			<div class="page-header">
+				<h1 class="page-title">Books Management</h1>
+				<p class="page-subtitle">Manage your library's book collection</p>
+			</div>
+
+			<div class="tabs">
+				<button class="tab active" onclick="showTab('books', 'search-books')">
+					<i class="fas fa-search"></i> Search Books
+				</button>
+				<button class="tab" onclick="showTab('books', 'add-book')">
+					<i class="fas fa-plus"></i> Add New Book
+				</button>
+				<button class="tab" onclick="showTab('books', 'update-book')">
+					<i class="fas fa-edit"></i> Update Availability
+				</button>
+			</div>
+
+			<!-- Search Books Tab -->
+			<div id="search-books" class="tab-content active">
+				<div class="form-card">
+					<h2 class="form-section-title">
+						<i class="fas fa-search"></i>
+						Check Book Availability
+					</h2>
+					<form action="/getBookAvailability" method="GET">
+						<div class="form-group">
+							<label class="form-label" for="bookTitleSearch">Book Title</label>
+							<input type="text" id="bookTitleSearch" name="bookTitle" class="form-input"
+								placeholder="Enter book title to search" required>
+						</div>
+						<div class="btn-container">
+							<button type="submit" class="btn btn-primary">
+								<i class="fas fa-search"></i>
+								Search Book
+							</button>
+						</div>
+					</form>
+				</div>
+			</div>
+
+			<!-- Add Book Tab -->
+			<div id="add-book" class="tab-content">
+				<div class="form-card">
+					<h2 class="form-section-title">
+						<i class="fas fa-plus-circle"></i>
+						Add New Book
+					</h2>
+					<form action="/addNewBook" method="POST">
+						<div class="form-grid">
+							<div class="form-group">
+								<label class="form-label" for="bookId">Book ID</label>
+								<input type="number" id="bookId" name="bookId" class="form-input"
+									placeholder="Enter unique book ID" required>
+							</div>
+							<div class="form-group">
+								<label class="form-label" for="bookTitle">Book Title</label>
+								<input type="text" id="bookTitle" name="bookTitle" class="form-input"
+									placeholder="Enter book title" required>
+							</div>
+							<div class="form-group">
+								<label class="form-label" for="bookCategory">Category</label>
+								<input type="text" id="bookCategory" name="bookCategory" class="form-input"
+									placeholder="e.g., Fiction, Science, History" required>
+							</div>
+							<div class="form-group">
+								<label class="form-label" for="bookAuthor">Author</label>
+								<input type="text" id="bookAuthor" name="bookAuthor" class="form-input"
+									placeholder="Enter author name" required>
+							</div>
+							<div class="form-group">
+								<label class="form-label" for="bookAvailability">Availability Status</label>
+								<select id="bookAvailability" name="bookAvailability" class="form-select" required>
+									<option value="">Select availability status</option>
+									<option value="true">Available</option>
+									<option value="false">Not Available</option>
+								</select>
+							</div>
+							<div class="form-group">
+								<label class="form-label" for="libraryIdBook">Library ID</label>
+								<input type="number" id="libraryIdBook" name="libraryId" class="form-input"
+									placeholder="Enter library ID" required>
+							</div>
+							<div class="form-group">
+								<label class="form-label" for="publisherId">Publisher ID</label>
+								<input type="number" id="publisherId" name="publisherId" class="form-input"
+									placeholder="Enter publisher ID" required>
+							</div>
+							<div class="form-group">
+								<label class="form-label" for="employeeIdBook">Employee ID</label>
+								<input type="number" id="employeeIdBook" name="employeeId" class="form-input"
+									placeholder="Enter responsible employee ID" required>
+							</div>
+						</div>
+						<div class="btn-container">
+							<button type="submit" class="btn btn-primary">
+								<i class="fas fa-save"></i>
+								Add Book
+							</button>
+							<button type="reset" class="btn btn-secondary">
+								<i class="fas fa-redo"></i>
+								Reset Form
+							</button>
+						</div>
+					</form>
+				</div>
+			</div>
+
+			<!-- Update Book Tab -->
+			<div id="update-book" class="tab-content">
+				<div class="grid-2">
+					<div class="form-card">
+						<h2 class="form-section-title">
+							<i class="fas fa-edit"></i>
+							Update Book Availability
+						</h2>
+						<form action="/updateBookAvailability" method="POST">
+							<div class="form-group">
+								<label class="form-label" for="bookIdUpdate">Book ID</label>
+								<input type="number" id="bookIdUpdate" name="bookId" class="form-input"
+									placeholder="Enter book ID" required>
+							</div>
+							<div class="form-group">
+								<label class="form-label" for="bookAvailabilityUpdate">Availability Status</label>
+								<select id="bookAvailabilityUpdate" name="bookAvailability" class="form-select"
+									required>
+									<option value="">Select new status</option>
+									<option value="true">Available</option>
+									<option value="false">Not Available</option>
+								</select>
+							</div>
+							<div class="btn-container">
+								<button type="submit" class="btn btn-primary">
+									<i class="fas fa-check"></i>
+									Update Status
+								</button>
+							</div>
+						</form>
+					</div>
+
+					<div class="form-card">
+						<h2 class="form-section-title">
+							<i class="fas fa-sync-alt"></i>
+							Toggle Book Availability
+						</h2>
+						<form action="/toggleBookAvailability" method="POST">
+							<div class="form-group">
+								<label class="form-label" for="bookIdToggle">Book ID</label>
+								<input type="number" id="bookIdToggle" name="bookId" class="form-input"
+									placeholder="Enter book ID to toggle" required>
+							</div>
+							<div class="btn-container">
+								<button type="submit" class="btn btn-success">
+									<i class="fas fa-exchange-alt"></i>
+									Toggle Status
+								</button>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Members Page -->
+		<div id="members" class="page">
+			<div class="page-header">
+				<h1 class="page-title">Members Management</h1>
+				<p class="page-subtitle">Manage library members and registrations</p>
+			</div>
+
+			<div class="tabs">
+				<button class="tab active" onclick="showTab('members', 'search-member')">
+					<i class="fas fa-search"></i> Search Member
+				</button>
+				<button class="tab" onclick="showTab('members', 'add-member')">
+					<i class="fas fa-user-plus"></i> Add New Member
+				</button>
+			</div>
+
+			<!-- Search Member Tab -->
+			<div id="search-member" class="tab-content active">
+				<div class="form-card">
+					<h2 class="form-section-title">
+						<i class="fas fa-search"></i>
+						Search Member by Name
+					</h2>
+					<form action="/getMemberByName" method="GET">
+						<div class="form-group">
+							<label class="form-label" for="memberNameSearch">Member Name</label>
+							<input type="text" id="memberNameSearch" name="memberName" class="form-input"
+								placeholder="Enter member name to search" required>
+						</div>
+						<div class="btn-container">
+							<button type="submit" class="btn btn-primary">
+								<i class="fas fa-search"></i>
+								Search Member
+							</button>
+						</div>
+					</form>
+				</div>
+			</div>
+
+			<!-- Add Member Tab -->
+			<div id="add-member" class="tab-content">
+				<div class="form-card">
+					<h2 class="form-section-title">
+						<i class="fas fa-user-plus"></i>
+						Add New Member
+					</h2>
+					<form action="/addNewMember" method="POST">
+						<div class="form-grid">
+							<div class="form-group">
+								<label class="form-label" for="memberId">Member ID</label>
+								<input type="number" id="memberId" name="memberId" class="form-input"
+									placeholder="Enter unique member ID" required>
+							</div>
+							<div class="form-group">
+								<label class="form-label" for="memberName">Full Name</label>
+								<input type="text" id="memberName" name="memberName" class="form-input"
+									placeholder="Enter member's full name" required>
+							</div>
+							<div class="form-group">
+								<label class="form-label" for="memberPhone">Phone Number</label>
+								<input type="text" id="memberPhone" name="memberPhone" class="form-input"
+									placeholder="Enter phone number" required>
+							</div>
+							<div class="form-group">
+								<label class="form-label" for="memberEmail">Email Address</label>
+								<input type="email" id="memberEmail" name="memberEmail" class="form-input"
+									placeholder="member@example.com" required>
+							</div>
+							<div class="form-group" style="grid-column: 1 / -1;">
+								<label class="form-label" for="memberAddress">Full Address</label>
+								<input type="text" id="memberAddress" name="memberAddress" class="form-input"
+									placeholder="Enter complete address" required>
+							</div>
+						</div>
+						<div class="btn-container">
+							<button type="submit" class="btn btn-primary">
+								<i class="fas fa-save"></i>
+								Add Member
+							</button>
+							<button type="reset" class="btn btn-secondary">
+								<i class="fas fa-redo"></i>
+								Reset Form
+							</button>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+
+		<!-- Employees Page -->
+		<div id="employees" class="page">
+			<div class="page-header">
+				<h1 class="page-title">Employees Management</h1>
+				<p class="page-subtitle">Manage library staff and employees</p>
+			</div>
+
+			<div class="tabs">
+				<button class="tab active" onclick="showTab('employees', 'search-employee')">
+					<i class="fas fa-search"></i> Search Employee
+				</button>
+				<button class="tab" onclick="showTab('employees', 'add-employee')">
+					<i class="fas fa-user-plus"></i> Add New Employee
+				</button>
+			</div>
+
+			<!-- Search Employee Tab -->
+			<div id="search-employee" class="tab-content active">
+				<div class="grid-2">
+					<div class="form-card">
+						<h2 class="form-section-title">
+							<i class="fas fa-id-card"></i>
+							Search by Admin ID
+						</h2>
+						<form action="/getEmployeeInfo" method="GET">
+							<div class="form-group">
+								<label class="form-label" for="adminIdEmployee">Admin ID</label>
+								<input type="number" id="adminIdEmployee" name="adminId" class="form-input"
+									placeholder="Enter admin ID" required>
+							</div>
+							<div class="btn-container">
+								<button type="submit" class="btn btn-primary">
+									<i class="fas fa-search"></i>
+									Search
+								</button>
+							</div>
+						</form>
+					</div>
+
+					<div class="form-card">
+						<h2 class="form-section-title">
+							<i class="fas fa-user"></i>
+							Search by Employee Name
+						</h2>
+						<form action="/getEmployeeByName" method="GET">
+							<div class="form-group">
+								<label class="form-label" for="employeeNameSearch">Employee Name</label>
+								<input type="text" id="employeeNameSearch" name="employeeName" class="form-input"
+									placeholder="Enter employee name" required>
+							</div>
+							<div class="btn-container">
+								<button type="submit" class="btn btn-primary">
+									<i class="fas fa-search"></i>
+									Search
+								</button>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+
+			<!-- Add Employee Tab -->
+			<div id="add-employee" class="tab-content">
+				<div class="form-card">
+					<h2 class="form-section-title">
+						<i class="fas fa-user-plus"></i>
+						Add New Employee
+					</h2>
+					<form action="/addNewEmployee" method="POST">
+						<div class="form-grid">
+							<div class="form-group">
+								<label class="form-label" for="employeeId">Employee ID</label>
+								<input type="number" id="employeeId" name="employeeId" class="form-input"
+									placeholder="Enter unique employee ID" required>
+							</div>
+							<div class="form-group">
+								<label class="form-label" for="adminIdEmp">Admin ID</label>
+								<input type="number" id="adminIdEmp" name="adminId" class="form-input"
+									placeholder="Enter supervising admin ID" required>
+							</div>
+							<div class="form-group">
+								<label class="form-label" for="employeeNameAdd">Full Name</label>
+								<input type="text" id="employeeNameAdd" name="employeeName" class="form-input"
+									placeholder="Enter employee's full name" required>
+							</div>
+							<div class="form-group">
+								<label class="form-label" for="employeePhone">Phone Number</label>
+								<input type="text" id="employeePhone" name="employeePhone" class="form-input"
+									placeholder="Enter phone number" required>
+							</div>
+							<div class="form-group">
+								<label class="form-label" for="employeeEmail">Email Address</label>
+								<input type="email" id="employeeEmail" name="employeeEmail" class="form-input"
+									placeholder="employee@example.com" required>
+							</div>
+						</div>
+						<div class="btn-container">
+							<button type="submit" class="btn btn-primary">
+								<i class="fas fa-save"></i>
+								Add Employee
+							</button>
+							<button type="reset" class="btn btn-secondary">
+								<i class="fas fa-redo"></i>
+								Reset Form
+							</button>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+
+		<!-- Libraries Page -->
+		<div id="libraries" class="page">
+			<div class="page-header">
+				<h1 class="page-title">Libraries Management</h1>
+				<p class="page-subtitle">Search and manage library locations</p>
+			</div>
+
+			<div class="grid-2">
+				<div class="form-card">
+					<h2 class="form-section-title">
+						<i class="fas fa-id-card"></i>
+						Search by Admin ID
+					</h2>
+					<form action="/getLibraryByAdmin" method="GET">
+						<div class="form-group">
+							<label class="form-label" for="adminIdForLibrary">Admin ID</label>
+							<input type="number" id="adminIdForLibrary" name="adminIdForLibrary" class="form-input"
+								placeholder="Enter admin ID" required>
+						</div>
+						<div class="btn-container">
+							<button type="submit" class="btn btn-primary">
+								<i class="fas fa-search"></i>
+								Search Library
+							</button>
+						</div>
+					</form>
+				</div>
+
+				<div class="form-card">
+					<h2 class="form-section-title">
+						<i class="fas fa-building"></i>
+						Search by Library Name
+					</h2>
+					<form action="/getLibraryByName" method="GET">
+						<div class="form-group">
+							<label class="form-label" for="libraryName">Library Name</label>
+							<input type="text" id="libraryName" name="libraryName" class="form-input"
+								placeholder="Enter library name" required>
+						</div>
+						<div class="btn-container">
+							<button type="submit" class="btn btn-primary">
+								<i class="fas fa-search"></i>
+								Search Library
+							</button>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+
+		<!-- Admins Page -->
+		<div id="admins" class="page">
+			<div class="page-header">
+				<h1 class="page-title">Admins Management</h1>
+				<p class="page-subtitle">Manage system administrators</p>
+			</div>
+
+			<div class="form-card">
+				<h2 class="form-section-title">
+					<i class="fas fa-user-shield"></i>
+					Add New Admin
+				</h2>
+				<form action="/addNewAdmin" method="POST">
+					<div class="form-grid">
+						<div class="form-group">
+							<label class="form-label" for="adminIdAdd">Admin ID</label>
+							<input type="number" id="adminIdAdd" name="adminId" class="form-input"
+								placeholder="Enter unique admin ID" required>
+						</div>
+						<div class="form-group">
+							<label class="form-label" for="libraryIdAdmin">Library ID</label>
+							<input type="number" id="libraryIdAdmin" name="libraryId" class="form-input"
+								placeholder="Enter library ID" required>
+						</div>
+						<div class="form-group">
+							<label class="form-label" for="adminName">Full Name</label>
+							<input type="text" id="adminName" name="adminName" class="form-input"
+								placeholder="Enter admin's full name" required>
+						</div>
+						<div class="form-group">
+							<label class="form-label" for="adminEmail">Email Address</label>
+							<input type="email" id="adminEmail" name="adminEmail" class="form-input"
+								placeholder="admin@example.com" required>
+						</div>
+						<div class="form-group">
+							<label class="form-label" for="adminPhone">Phone Number</label>
+							<input type="text" id="adminPhone" name="adminPhone" class="form-input"
+								placeholder="Enter phone number" required>
+						</div>
+					</div>
+					<div class="btn-container">
+						<button type="submit" class="btn btn-primary">
+							<i class="fas fa-save"></i>
+							Add Admin
+						</button>
+						<button type="reset" class="btn btn-secondary">
+							<i class="fas fa-redo"></i>
+							Reset Form
+						</button>
+					</div>
+				</form>
+			</div>
+		</div>
+
+		<!-- Reports Page -->
+		<div id="reports" class="page">
+			<div class="page-header">
+				<h1 class="page-title">Reports & Analytics</h1>
+				<p class="page-subtitle">View comprehensive system reports and analytics</p>
+			</div>
+
+			<div class="form-card">
+				<h2 class="form-section-title">
+					<i class="fas fa-chart-bar"></i>
+					Available Reports
+				</h2>
+				<p style="color: var(--text-secondary); margin-bottom: 24px; font-size: 0.9375rem;">
+					Select a report below to view detailed information and analytics
+				</p>
+				<form action="/viewTable" method="POST">
+					<div class="grid-2">
+						<button type="submit" name="tableName" value="book_library_view" class="btn btn-primary"
+							style="justify-content: center; padding: 20px;">
+							<i class="fas fa-book-open"></i>
+							Book Library View
+						</button>
+						<button type="submit" name="tableName" value="employee_admin_view" class="btn btn-primary"
+							style="justify-content: center; padding: 20px;">
+							<i class="fas fa-users-cog"></i>
+							Employee Admin View
+						</button>
+						<button type="submit" name="tableName" value="library_admin_view" class="btn btn-primary"
+							style="justify-content: center; padding: 20px;">
+							<i class="fas fa-building"></i>
+							Library Admin View
+						</button>
+						<button type="submit" name="tableName" value="publisher_book_count_View" class="btn btn-primary"
+							style="justify-content: center; padding: 20px;">
+							<i class="fas fa-chart-pie"></i>
+							Publisher Book Count
+						</button>
+					</div>
+				</form>
+			</div>
+		</div>
+	</main>
+
+	<script>
+		// Theme Toggle
+		function toggleTheme() {
+			const html = document.documentElement;
+			const themeIcon = document.getElementById('themeIcon');
+			const currentTheme = html.getAttribute('data-theme');
+
+			if (currentTheme === 'dark') {
+				html.removeAttribute('data-theme');
+				themeIcon.classList.remove('fa-sun');
+				themeIcon.classList.add('fa-moon');
+				localStorage.setItem('theme', 'light');
+			} else {
+				html.setAttribute('data-theme', 'dark');
+				themeIcon.classList.remove('fa-moon');
+				themeIcon.classList.add('fa-sun');
+				localStorage.setItem('theme', 'dark');
+			}
+		}
+
+		// Load saved theme
+		window.addEventListener('DOMContentLoaded', () => {
+			const savedTheme = localStorage.getItem('theme');
+			const themeIcon = document.getElementById('themeIcon');
+
+			if (savedTheme === 'dark') {
+				document.documentElement.setAttribute('data-theme', 'dark');
+				themeIcon.classList.remove('fa-moon');
+				themeIcon.classList.add('fa-sun');
+			}
+		});
+
+		// Page Navigation
+		function showPage(pageId) {
+			// Hide all pages
+			const pages = document.querySelectorAll('.page');
+			pages.forEach(page => page.classList.remove('active'));
+
+			// Show selected page
+			document.getElementById(pageId).classList.add('active');
+
+			// Update active nav item
+			const navItems = document.querySelectorAll('.nav-item');
+			navItems.forEach(item => item.classList.remove('active'));
+			event.currentTarget.classList.add('active');
+
+			// Close sidebar on mobile after selection
+			if (window.innerWidth <= 768) {
+				toggleSidebar();
+			}
+		}
+
+		// Tab Navigation
+		function showTab(pageId, tabId) {
+			// Hide all tabs in the current page
+			const page = document.getElementById(pageId);
+			const tabs = page.querySelectorAll('.tab-content');
+			tabs.forEach(tab => tab.classList.remove('active'));
+
+			// Show selected tab
+			document.getElementById(tabId).classList.add('active');
+
+			// Update active tab button
+			const tabButtons = page.querySelectorAll('.tab');
+			tabButtons.forEach(btn => btn.classList.remove('active'));
+			event.currentTarget.classList.add('active');
+		}
+
+		// Sidebar Toggle
+		function toggleSidebar() {
+			const sidebar = document.getElementById('sidebar');
+			const overlay = document.getElementById('overlay');
+			const mainContent = document.getElementById('mainContent');
+
+			sidebar.classList.toggle('active');
+			overlay.classList.toggle('active');
+
+			if (window.innerWidth <= 768) {
+				sidebar.classList.toggle('hidden');
+			}
+		}
+
+		// Handle responsive behavior
+		window.addEventListener('resize', function () {
+			const sidebar = document.getElementById('sidebar');
+			const overlay = document.getElementById('overlay');
+
+			if (window.innerWidth > 768) {
+				sidebar.classList.remove('hidden', 'active');
+				overlay.classList.remove('active');
+			} else {
+				sidebar.classList.add('hidden');
+			}
+		});
+
+		// Initialize stat values (these would come from backend in real implementation)
+		window.addEventListener('DOMContentLoaded', () => {
+			// Note: In production, these values would be fetched from your backend API
+			// This is just for demonstration purposes
+			const stats = {
+				totalBooks: '--',
+				availableBooks: '--',
+				totalMembers: '--',
+				totalEmployees: '--'
+			};
+
+			// Update stat cards with actual values when data is available
+			// document.getElementById('totalBooks').textContent = stats.totalBooks;
+			// document.getElementById('availableBooks').textContent = stats.availableBooks;
+			// document.getElementById('totalMembers').textContent = stats.totalMembers;
+			// document.getElementById('totalEmployees').textContent = stats.totalEmployees;
+		});
+	</script>
 </body>
 
 </html>
